@@ -66,7 +66,7 @@ The console adds a blurred shadow shifted about 1.5 px down: next to the edge it
 
 ### Open folder menu
 
-`preview.js --view folder` draws it with the theme colors (`scripts/folder-menu.js`, pieces in `data/folder-menu.png`). Measured on a direct capture; identical at all 5 sizes:
+`preview.js --view folder` draws it with the theme colors (`scripts/folder-menu.js`, pieces in `scripts/ui-art.js`). Measured on a direct capture; identical at all 5 sizes:
 
 - Panel: from x 10.6 past the right edge, y 64.7..207.3, corner radius 4.5. Filled with `folder-panel.main`; 2 px border with 23% and 7% of `light`.
 - Back tab: x 25..93, from y 45, almost opaque. `folder-back` gradient: 90% `light` at the top, 27% in the middle and 35% at the bottom; the arrow uses `arrow`.

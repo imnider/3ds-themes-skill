@@ -28,7 +28,7 @@ exports.renderScreen=(t,size,cells,icons,op={})=>{const W=320,H=240,N=5,g=T[size
  // open-folder menu over the grid; op.panel is its opacity (1 = fully open)
  if(op.ui!==false&&op.panel<1)MC.arrow(o,t.colors);
  if(op.panel)MC.draw(o,t.colors,op.panel);
- if(op.ui===false)return{w:W,h:H,px:o};const ui=exports.tint(P.read(path.join(__dirname,'data/ui-bottom.png')),(x,y)=>y>=212?['open','main','open','text']:y>=34?['arrow-button','main','arrow','normal']:x<54||x>=264?['bottom-corner','main','bottom-corner','icon']:null,t.colors);for(let y=0;y<240;y++)for(let x=0;x<320;x++)if((x>=294&&y>=80&&y<172)||(op.panel==1&&y>=204))ui.px[(y*320+x)*4+3]=0;for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(y<34&&(x<55||x>=264))continue;const i=(y*W+x)*4,j=y<34?i-4:i;if(ui.px[j+3])ui.px.copy(o,i,j,j+3)}
+ if(op.ui===false)return{w:W,h:H,px:o};const ui=exports.tint(require('./ui-art.js').load('ui-bottom'),(x,y)=>y>=212?['open','main','open','text']:y>=34?['arrow-button','main','arrow','normal']:x<54||x>=264?['bottom-corner','main','bottom-corner','icon']:null,t.colors);for(let y=0;y<240;y++)for(let x=0;x<320;x++)if((x>=294&&y>=80&&y<172)||(op.panel==1&&y>=204))ui.px[(y*320+x)*4+3]=0;for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(y<34&&(x<55||x>=264))continue;const i=(y*W+x)*4,j=y<34?i-4:i;if(ui.px[j+3])ui.px.copy(o,i,j,j+3)}
  if(!op.panel)MC.arrow(o,t.colors);
  Z.corners(o,t.colors,{enlarge:!op.panel,shrink:size!=1||!!op.panel});return{w:W,h:H,px:o}};
 // The UI art is drawn in blue 30a8f8 with icons f0c848; this recolors it with the theme colors

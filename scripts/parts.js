@@ -33,8 +33,8 @@ const STROKES=[arc(.5,.5,.33,.5,0,360),lin([.27,.2],[.55,0],[.55,1]),[...arc(.5,
 exports.digit=(o,n,cx,cy,[h,w,dy,g,b,ot,ob,grey=87,light=252])=>{const S=STROKES[n%10].map(([a,b,c,d])=>[(a-.5)*w,(b-.5)*h,(c-.5)*w,(d-.5)*h]),y0=cy+dy,R=g+b+1;
  for(let y=Math.max(0,Math.floor(y0-h/2-R));y<Math.min(H,y0+h/2+R);y++)for(let x=Math.max(0,Math.floor(cx-w/2-R));x<Math.min(W,cx+w/2+R);x++){let t=0,e=0;for(let j=0;j<4;j++)for(let i=0;i<4;i++){const p=x+(i+.5)/4-cx,q=y+(j+.5)/4-y0;let d=1e9;for(const[a,b,c,f]of S){const l=(c-a)**2+(f-b)**2,k=Math.max(0,Math.min(1,((p-a)*(c-a)+(q-b)*(f-b))/l));d=Math.min(d,Math.hypot(p-a-k*(c-a),q-b-k*(f-b)))}if(d<g)t++;else if(d<g+b)e++}
   if(!t&&!e)continue;t*=ot/16;e*=ob/16;const i=(y*W+x)*4;for(let c=0;c<3;c++)o[i+c]=o[i+c]*(1-t-e)+grey*t+light*e}};
-// Top corner buttons (bottom screen). data/corners.png: R = share of border or icon, G = black,
+// Top corner buttons (bottom screen). The corners image in ui-art.js: R = share of border or icon, G = black,
 // B = zone x80 (1 background and border, 2 icons), A = opacity; the lower half holds "enlarge" and "shrink" disabled.
-exports.corners=(o,colors,{enlarge=true,shrink=true}={})=>{const D=require('./png.js').read(require('path').join(__dirname,'data/corners.png')).px,C=colors&&colors['bottom-corner'],h=(c,d)=>{const v=(C&&C[c]||d).slice(0,6);return[0,2,4].map(i=>parseInt(v.slice(i,i+2),16))};
+exports.corners=(o,colors,{enlarge=true,shrink=true}={})=>{const D=require('./ui-art.js').load('corners').px,C=colors&&colors['bottom-corner'],h=(c,d)=>{const v=(C&&C[c]||d).slice(0,6);return[0,2,4].map(i=>parseInt(v.slice(i,i+2),16))};
  const p=h('main','dcdce0'),b=h('dark','ffffff'),ic=h('icon','707078');for(let y=0;y<34;y++)for(let x=0;x<320;x++){const ap=x>=264&&(x<293?!enlarge:x>=296&&!shrink),i=((ap?y+34:y)*320+x)*4,a=D[i+3]/255;if(!a)continue;
   const t=D[i]/255,n=D[i+1]/255,c=D[i+2]==160?ic:b,q=(y*320+x)*4;for(let k=0;k<3;k++)o[q+k]=Math.round(o[q+k]*(1-a)+(p[k]*(1-t)+c[k]*t)*(1-n)*a)}};
