@@ -14,7 +14,7 @@ git clone https://github.com/imnider/3ds-themes-skill .claude/skills/3ds-themes
 ## Notes
 The interface pieces that the simulator draws over each theme are rebuilt by `scripts/ui-art.js`. They reproduce the look of the Nintendo 3DS interface, which belongs to Nintendo.
 
-`to-wav.js` and `calibration/frames.js` look for the browser in Windows paths.
+Works on Windows, macOS and Linux. Only `to-wav.js` and `calibration/frames.js` need a browser: they look for Edge, Chrome, Chromium or Brave, and `BROWSER_PATH` sets another one.
 
 Not affiliated with Nintendo.
 
