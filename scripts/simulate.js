@@ -1,6 +1,6 @@
 // Simulates the 3DS bottom screen at the 5 grid sizes from a body_LZ.bin.
 // Usage: node simulate.js body_LZ.bin output_folder [icon.png ...]
-const fs=require('fs'),path=require('path'),P=require('./png.js'),{dec}=require('./lz.js'),MC=require('./folder-menu.js'),Z=require('./parts.js');
+const fs=require('fs'),path=require('path'),P=require('./png.js'),{dec}=require('./lz.js'),MC=require('./folder-menu.js'),Z=require('./parts.js'),UI=require('./ui.js');
 // Measured on a direct capture: c = center of the first icon, p = pitch, f = frame, i = icon (centered), r = radius, n = rows, my = vertical offset of the frame
 const T=exports.SIZE={1:{c:[34,54],p:28,f:26,i:20,d:[3,3],r:4.4,n:6},2:{c:[32,60],p:32,f:30,i:24,d:[3,3],r:5,n:5},3:{c:[40,64],p:40,f:35.4,i:28,d:[3.7,3.7],r:5.8,n:4,my:.4},4:{c:[52,70],p:54,f:48,i:38,d:[5,5],r:7,n:3},5:{c:[76,82],p:84,f:70,i:48,d:[11,11],r:11.8,n:2}};
 // Visible part of the texture: starts at (0,0). Sizes 1-4 use the small one; size 5 the large one.
@@ -26,13 +26,11 @@ exports.renderScreen=(t,size,cells,icons,op={})=>{const W=320,H=240,N=5,g=T[size
   Z.frame(o,M,[vw,vh],cx,cy,[F,0,g.my||0,g.r],SHADOW[size]);
   paint(cx-g.i/2,cy-g.i/2,g.i,g.i,(X,Y)=>rrect(X,Y,g.i,g.i,g.i/16)?px(I,X*I.w/g.i,Y*I.h/g.i):null)}
  // open-folder menu over the grid; op.panel is its opacity (1 = fully open)
- if(op.ui!==false&&op.panel<1)MC.arrow(o,t.colors);
+ if(op.ui!==false&&op.panel<1)UI.arrow(o,t.colors);
  if(op.panel)MC.draw(o,t.colors,op.panel);
- if(op.ui===false)return{w:W,h:H,px:o};const ui=exports.tint(require('./ui-art.js').load('ui-bottom'),(x,y)=>y>=212?['open','main','open','text']:y>=34?['arrow-button','main','arrow','normal']:x<54||x>=264?['bottom-corner','main','bottom-corner','icon']:null,t.colors);for(let y=0;y<240;y++)for(let x=0;x<320;x++)if((x>=294&&y>=80&&y<172)||(op.panel==1&&y>=204))ui.px[(y*320+x)*4+3]=0;for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(y<34&&(x<55||x>=264))continue;const i=(y*W+x)*4,j=y<34?i-4:i;if(ui.px[j+3])ui.px.copy(o,i,j,j+3)}
- if(!op.panel)MC.arrow(o,t.colors);
- Z.corners(o,t.colors,{enlarge:!op.panel,shrink:size!=1||!!op.panel});return{w:W,h:H,px:o}};
-// The UI art is drawn in blue 30a8f8 with icons f0c848; this recolors it with the theme colors
-exports.tint=(ui,zone,C)=>{const v=h=>[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)),L=c=>.3*c[0]+.6*c[1]+.1*c[2];for(let y=0;y<ui.h;y++)for(let x=0;x<ui.w;x++){const i=(y*ui.w+x)*4,z=zone(x,y);if(!ui.px[i+3]||!z)continue;const p=[ui.px[i],ui.px[i+1],ui.px[i+2]],icon=p[0]>p[2]+50,[g,c]=icon?z.slice(2):z,h=C?(C[g]&&C[g][c]||(icon?'707078':'dcdce0')).slice(0,6):icon?'f0c848':'30a8f8',b=icon?'f0c848':'30a8f8';if(h==b)continue;const k=L(p)/L(v(b)),d=v(h);for(let q=0;q<3;q++)ui.px[i+q]=Math.min(255,Math.round(k<=1?d[q]*k:d[q]+(255-d[q])*(k-1)))}return ui};
+ if(op.ui===false)return{w:W,h:H,px:o};if(op.panel!=1)UI.bar(o,t.colors);UI.shortcuts(o);
+ if(!op.panel)UI.arrow(o,t.colors);
+ UI.corners(o,t.colors,{enlarge:!op.panel,shrink:size!=1||!!op.panel});return{w:W,h:H,px:o}};
 exports.solid=h=>{const px=Buffer.alloc(4,255);Buffer.from(h,'hex').copy(px);return{w:1,h:1,px}};
 if(require.main===module){const [,,f,out,...ics]=process.argv;fs.mkdirSync(out,{recursive:true});const t=exports.readTheme(f);const solid=h=>{const px=Buffer.alloc(4,255);Buffer.from(h,'hex').copy(px);return{w:1,h:1,px}};
  const I=[...ics.map(P.read),...['ffffff','f0a020','2090c0','202020','18a088'].map(solid)];const Z=2,o=Buffer.alloc(320*3*Z*240*2*Z*4,255);

@@ -67,16 +67,23 @@ The console adds a blurred shadow shifted about 1.5 px down: next to the edge it
 
 ### Open folder menu
 
-`preview.js --view folder` draws it with the theme colors (`scripts/folder-menu.js`, pieces in `scripts/ui-art.js`). Measured on a direct capture; identical at all 5 sizes:
+`preview.js --view folder` draws it with the theme colors (`scripts/folder-menu.js`, colors in `scripts/ui.js`, icons in `scripts/ui-art.js`). Measured on direct captures of two themes; identical at all 5 sizes:
 
-- Panel: from x 10.6 past the right edge, y 64.7..207.3, corner radius 4.5. Filled with `folder-panel.main`; 2 px border with 23% and 7% of `light`.
-- Back tab: x 25..93, from y 45, almost opaque. `folder-back` gradient: 90% `light` at the top, 27% in the middle and 35% at the bottom; the arrow uses `arrow`.
-- 3 empty slots visible, centers (76,138), (160,138) and (244,138): only a faint outline of about 30x26.
+- Panel: from x 10.6 past the right edge, y 64.7..207.3, corner radius 4.5. Filled with `folder-panel.main`; 2 px border with 20% and 5% of `light`.
+- Back tab: x 25..93, from y 45, almost opaque. `folder-back` gradient: 90% `light` at the top, down to 10% from the middle, where `dark` takes over (17% to 32%); the side edges use `dark`; the arrow uses `arrow`.
+- 3 empty slots visible, centers (76,138), (160,138) and (244,138): 26x24, a faint `light` outline and up to 17% of `dark` inside, under the top edge.
 - Cursor on the first slot: 4 curved, soft corners, about 82x82. It pulses between 76 and 82 px and from `cursor.main` to `glow`. Drawn at its widest.
 - Right arrow inside a circle with a light ring (`arrow-button`, `arrow.normal`), cut by the screen edge.
 - Everything behind darkens from top (0% at y=38) to bottom (29%), and the panel also casts a soft shadow of about 10 px.
 - With an empty slot selected the bottom bar disappears and "enlarge" is disabled. In the normal grid at size 1 the disabled one is "shrink".
-- Unconfirmed: whether the border uses `light` or `dark` (they were equal in the measured theme). The view with apps inside is not simulated.
+- The view with apps inside is not simulated.
+
+### Colors of the rest of the interface
+Each piece mixes `main`, `light` and `dark` of its group:
+- Bottom corner buttons (`bottom-corner`): `main` with 35% `light` at the top, down to 11%. The border is a `light` line (81% on the sides, 45% below) and a `dark` one outside it. A black `light` gives a dark gradient; a clear one, a bright button. The icons are `icon` with 45% of `icon-light`.
+- Bottom bar (`open`): 80% `light` on the top edge, plain `main` in the middle and 21% `dark` at the bottom.
+- Side arrow (`arrow-button`): `light` ring of up to 54%, `dark` up to 18% on the lower part.
+- Top corner buttons (`top-corner`): about 84% opaque, the background shows through.
 
 ## Format
 - `body_LZ.bin`: LZ11, at most 0x150000 compressed. 8x8 Morton tiles; backgrounds RGB565, frames and folders RGB888 in BGR order.
@@ -92,8 +99,10 @@ The console adds a blurred shadow shifted about 1.5 px down: next to the edge it
 ## What the simulator does not predict
 - Grid and background scrolling (`--scroll` approximates it by hand), icons inside a folder, the 3D effect and the center buttons, which are fixed.
 - Color groups set to null: it uses an approximate grey, not the exact factory color.
-- Music made with `music.js` and themes built from `data/base.bin` pass the format checks but have not been tested on a console yet. Update this line when the user confirms it.
+- Themes built from `data/base.bin` are confirmed on a console. Music made with `music.js` passes the format checks, but nobody has confirmed yet how it sounds there. Update this line when the user does.
 
 ## Checking against the console
-The simulator was fitted with three captures of two different themes, at all 5 sizes, with closed and open folders and the digit 8 (other digits are approximate). If something looks wrong in the simulation, it will look wrong on the console: fix it before delivering. Tiny colored details look duller in the captures, but their brightness matches the simulation, which points to video color compression rather than the console. When calibrating, compare brightness and look at specific pixels as well as the average: an error of half a column barely moves the mean yet changes a whole eye.
+The person making a theme should only have to look at the theme, never find faults in the interface around it. After any change to the simulator run `node calibration/check.js`: it draws the interface over any background and any colors and rejects gaps, residue and loose specks. Do not show or build anything while it reports `WRONG`, and look at the result enlarged on a light, a dark and a differently colored theme before showing it. If the user still finds a fault there, add it to the check besides fixing it.
+
+The simulator was fitted with captures of two different themes, at all 5 sizes, with closed and open folders and the digits 1 and 8 (the others are approximate). After any change, compare again with captures of at least two themes with different colors: values fitted to one can be wrong for the other. If something looks wrong in the simulation, it will look wrong on the console: fix it before delivering. Tiny colored details look duller in the captures, but their brightness matches the simulation, which points to video color compression rather than the console. When calibrating, compare brightness and look at specific pixels as well as the average: an error of half a column barely moves the mean yet changes a whole eye.
 The best source is a direct screen capture (400x480, top screen above and bottom screen at x=40, y=240); camera photos and videos only give a rough idea. `calibration/` has a frame extractor and a comparison tool: read its README.md. The open folder without the panel lasts one or two frames.

@@ -32,7 +32,7 @@ const render=n=>{const f=S.SIZE[n].n;let k=0;const m=[...layout].map(c=>c=='a'?k
  const W=screen=='bottom'?320:412,H=screen=='both'?480:240,q=Buffer.alloc(W*H*4);for(let i=3;i<q.length;i+=4)q[i]=255;
  if(screen!='bottom'&&t.top)for(let y=0;y<240;y++)t.top.px.copy(q,y*W*4,y*t.top.w*4,(y*t.top.w+412)*4);
  if(screen!='bottom'){for(let y=0;y<240;y++)for(const x of[0,1,2,3,4,5,406,407,408,409,410,411])for(let c=0;c<3;c++)q[(y*W+x)*4+c]>>=1; // the console shows 400 px; the 6 on each side are cut off
-  if(!o.noUi){const u=S.tint(require('./ui-art.js').load('ui-top'),(x,y)=>y>=216?['top-corner','main','top-corner','text']:null,t.colors);for(let i=0;i<412*240;i++)if(u.px[i*4+3])u.px.copy(q,i*4,i*4,i*4+3)}}
+  if(!o.noUi)require('./ui.js').top(q,t.colors)}
  if(screen!='top')for(let y=0;y<240;y++)s.px.copy(q,((screen=='both'?240+y:y)*W+(screen=='both'?46:0))*4,y*320*4,(y+1)*320*4);
  const w=W*scale,h=H*scale,z=Buffer.alloc(w*h*4);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=((y/scale|0)*W+(x/scale|0))*4;q.copy(z,(y*w+x)*4,i,i+4)}return[w,h,z]};
 for(const n of sizes){const f=sizes.length>1?out.replace(/(\.png)?$/i,'_'+n+'.png'):out;P.write(f,...render(n));console.log('size',n,'->',f)}
