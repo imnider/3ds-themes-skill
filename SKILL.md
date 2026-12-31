@@ -27,6 +27,7 @@ node S/sounds.js body_LZ.bin body_LZ.bin sounds/   # optional; --no-sounds remov
 node S/info.js icon.png info.smdh "Title" "Author" "Description"     # 48x48 icon.png
 node S/preview.js preview.png --theme body_LZ.bin --size 3 --cells ataacoaaaaa --digits 1,2 --icons icon.png,other.png
 ```
+`node S/basic-info.js info.json dist/basic-information.txt` writes the text for the Theme Plaza upload form (name up to 32 characters, short description 64, description 2000, tags with A-Z a-z 0-9 -) and rejects anything over the limits. The format of info.json is at the top of the script.
 The published preview.png shows both folders, closed on top and open right below, with digits 1 and 2: `--size 3 --cells ataacoaaaaa --digits 1,2` (8 icons). Size 3 lets more of the background show. The two never appear together like that on the console.
 To edit a theme: `extract.js`, change only what is needed, and `build.js` with the theme itself as base. `build.js` touches nothing else.
 A theme installs with `body_LZ.bin`, `bgm.bcstm` and `info.smdh`; `preview.png` (412x480) is used by Anemone and Theme Plaza. `preview.js --help` lists the options, including `--view folder` and `--view transition`.
