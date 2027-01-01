@@ -1,6 +1,10 @@
 # 3DS themes skill
 
-A Claude Code skill to create, edit, preview and package Nintendo 3DS HOME Menu themes. The scripts are plain Node with no dependencies and also work without Claude.
+A Claude Code skill to create, edit, preview and package Nintendo 3DS HOME Menu themes. The scripts also work without Claude.
+
+## Requirements
+- **[Node.js](https://nodejs.org) 18 or newer.** Nothing else to install: the scripts use no npm packages.
+- To convert music or read frames from a video: Edge, Chrome, Chromium or Brave. The scripts find it on their own; `BROWSER_PATH` sets another one.
 
 ## Example
 "Adventure Time Pixel", a theme made with this skill:
@@ -25,7 +29,7 @@ git clone https://github.com/imnider/3ds-themes-skill .claude/skills/3ds-themes
 ## Notes
 The interface pieces that the simulator draws over each theme are rebuilt by `scripts/ui-art.js`. They reproduce the look of the Nintendo 3DS interface, which belongs to Nintendo.
 
-Works on Windows, macOS and Linux. Only `to-wav.js` and `calibration/frames.js` need a browser: they look for Edge, Chrome, Chromium or Brave, and `BROWSER_PATH` sets another one.
+Made to work on Windows, macOS and Linux, but tested only on Windows so far.
 
 Not affiliated with Nintendo.
 

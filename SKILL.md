@@ -88,7 +88,7 @@ Each piece mixes `main`, `light` and `dark` of its group:
 ## Format
 - `body_LZ.bin`: LZ11, at most 0x150000 compressed. 8x8 Morton tiles; backgrounds RGB565, frames and folders RGB888 in BGR order.
 - Header (u32): 0x0C/0x10/0x18 top background (type/frame/offset), 0x20/0x24/0x28 bottom, 0x3C/0x40/0x44 folders, 0x50/0x54/0x58 large and small frames, 0xB8/0xBC/0xC0 sounds (enabled/size/offset). Colors are listed in `colors.js`. Byte 5 enables the music: when it is 1 there must be a bgm.bcstm.
-- `bgm.bcstm`: ALWAYS stereo, DSP-ADPCM, 32000 Hz, at most 0x337000 bytes (about 90 s). `music.js` complies.
+- `bgm.bcstm`: ALWAYS stereo, DSP-ADPCM, 32000 Hz, at most 0x337000 bytes (about 90 s). `music.js` complies, confirmed on a console.
 - Sounds: under 0x2DC00 bytes in total. 16-bit WAVs named 1_ to 8_. Order confirmed on a console: 1 cursor, 2 launch app, 3 CREATE folder, 4 DELETE folder (not open and close, even though editors call them that), 5-7 unidentified (keep them very soft), 8 open the lid. Closing the lid has no sound. Peaks that worked well: cursor -17 dB, 5-7 -20 dB, create and delete -10 dB, launch and lid -8 dB.
 
 ## Known problems
@@ -99,7 +99,6 @@ Each piece mixes `main`, `light` and `dark` of its group:
 ## What the simulator does not predict
 - Grid and background scrolling (`--scroll` approximates it by hand), icons inside a folder, the 3D effect and the center buttons, which are fixed.
 - Color groups set to null: it uses an approximate grey, not the exact factory color.
-- Themes built from `data/base.bin` are confirmed on a console. Music made with `music.js` passes the format checks, but nobody has confirmed yet how it sounds there. Update this line when the user does.
 
 ## Checking against the console
 The person making a theme should only have to look at the theme, never find faults in the interface around it. After any change to the simulator run `node calibration/check.js`: it draws the interface over any background and any colors and rejects gaps, residue and loose specks. Do not show or build anything while it reports `WRONG`, and look at the result enlarged on a light, a dark and a differently colored theme before showing it. If the user still finds a fault there, add it to the check besides fixing it.
